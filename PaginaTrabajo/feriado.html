@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feriado en Bolivia — Día del Trabajador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --morado: rgb(26, 136, 155);
+      --morado-claro: #3e7185;
+      --morado-fondo: #f3e8f9;
+      --morado-medio: #377096;
+      --dorado: #afce00;
+      --rojo: #39a1e6;
+      --oscuro: #325277;
+    }
+    body{background-color:var(--morado-fondo);font-family:'Lato',sans-serif;}
+    .navbar{background:linear-gradient(135deg,var(--morado) 0%,#4a1259 100%);box-shadow:0 4px 20px rgba(123,45,139,0.4);}
+    .navbar-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dorado)!important;}
+    .nav-link{color:#e8d5f5!important;font-weight:600;font-size:.85rem;transition:color .3s;}
+    .nav-link:hover,.nav-link.active{color:var(--dorado)!important;}
+    .btn-buscar{background:var(--dorado);color:var(--oscuro);font-weight:700;border:none;border-radius:25px;padding:6px 18px;font-size:.85rem;}
+    .search-input{border-radius:25px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:6px 16px;font-size:.85rem;}
+    .search-input::placeholder{color:rgba(255,255,255,.5);}
+    .navbar-toggler{border-color:rgba(255,255,255,.3);}
+    .navbar-toggler-icon{filter:invert(1);}
+
+    .page-hero{background:linear-gradient(135deg,var(--morado),#9b3ab0);padding:70px 0 50px;position:relative;overflow:hidden;}
+    .page-hero::after{content:'';position:absolute;bottom:-40px;left:0;right:0;height:80px;background:var(--morado-fondo);clip-path:ellipse(55% 100% at 50% 100%);}
+    .page-hero h1{font-family:'Playfair Display',serif;color:#fff;font-size:3rem;font-weight:900;}
+    .section-badge{background:var(--morado);color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700;letter-spacing:1px;display:inline-block;margin-bottom:12px;}
+
+    /* ── CALENDARIO MAYO FIJO ── */
+    .calendar-container{background:#fff;border-radius:20px;box-shadow:0 12px 40px rgba(123,45,139,.18);overflow:hidden;}
+    .calendar-header{background:linear-gradient(135deg,var(--morado),#9b3ab0);padding:22px 20px 18px;text-align:center;}
+    .calendar-header h3{font-family:'Playfair Display',serif;color:#fff;font-size:2rem;margin:0;letter-spacing:2px;}
+    .calendar-header p{color:var(--dorado);font-weight:700;font-size:1rem;margin:4px 0 0;}
+    .calendar-grid{padding:20px;}
+    .day-labels{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px;}
+    .day-label{text-align:center;font-size:.78rem;font-weight:700;color:var(--morado);padding:6px 2px;}
+    .day-label.weekend{color:var(--rojo);}
+    .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+    .day{text-align:center;padding:9px 4px;border-radius:8px;font-size:.88rem;font-weight:500;}
+    .day.empty{background:transparent;}
+    .day.weekend{color:var(--rojo);}
+    .day.normal:not(.weekend){color:#444;}
+    .day.feriado{
+      background:linear-gradient(135deg,var(--dorado),#c8e800);
+      color:var(--oscuro);
+      font-weight:900;
+      font-size:1.1rem;
+      border-radius:50%;
+      width:42px;height:42px;
+      display:flex;align-items:center;justify-content:center;
+      margin:auto;
+      box-shadow:0 4px 14px rgba(175,206,0,.5);
+      animation: pulso 2s ease-in-out infinite;
+      position:relative;
+    }
+    .day.feriado::after{
+      content:'✊';
+      position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+      font-size:.9rem;
+    }
+    @keyframes pulso{
+      0%,100%{box-shadow:0 4px 14px rgba(175,206,0,.5);}
+      50%{box-shadow:0 4px 24px rgba(175,206,0,.9), 0 0 0 6px rgba(175,206,0,.2);}
+    }
+    .calendar-legend{padding:0 20px 18px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.8rem;}
+    .calendar-legend span{display:flex;align-items:center;gap:6px;}
+    .legend-dot{width:13px;height:13px;border-radius:50%;display:inline-block;}
+
+    /* ── DECRETO ── */
+    .decreto-card{
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 12px 40px rgba(123,45,139,.15);
+      overflow:hidden;
+      position:relative;
+    }
+    .decreto-header{
+      background:linear-gradient(135deg,var(--oscuro),#1a0a20);
+      padding:28px 30px 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .decreto-header::before{
+      content:'';
+      position:absolute;top:-30px;right:-30px;
+      width:120px;height:120px;
+      border-radius:50%;
+      border:3px solid rgba(175,206,0,.2);
+    }
+    .decreto-header::after{
+      content:'';
+      position:absolute;bottom:-20px;left:-20px;
+      width:80px;height:80px;
+      border-radius:50%;
+      border:2px solid rgba(175,206,0,.15);
+    }
+    .decreto-sello{
+      width:64px;height:64px;
+      background:linear-gradient(135deg,var(--dorado),#c8e800);
+      border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.8rem;
+      box-shadow:0 4px 16px rgba(175,206,0,.4);
+      flex-shrink:0;
+    }
+    .decreto-titulo{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;font-weight:900;line-height:1.2;}
+    .decreto-subtitulo{color:var(--dorado);font-size:.85rem;font-weight:700;letter-spacing:1px;margin-top:4px;}
+    .decreto-body{padding:28px 30px;}
+    .decreto-art{
+      border-left:4px solid var(--dorado);
+      padding:14px 18px;
+      margin-bottom:16px;
+      background:linear-gradient(to right,rgba(175,206,0,.07),transparent);
+      border-radius:0 10px 10px 0;
+    }
+    .decreto-art-num{
+      font-family:'Playfair Display',serif;
+      font-size:.75rem;
+      font-weight:900;
+      color:var(--morado);
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:6px;
+    }
+    .decreto-art p{color:#444;font-size:.9rem;line-height:1.6;margin:0;}
+    .decreto-firma{
+      background:linear-gradient(135deg,#f8f4ff,#f0e8fd);
+      border-radius:12px;
+      padding:18px 20px;
+      margin-top:20px;
+      border:1px solid rgba(123,45,139,.1);
+      text-align:center;
+    }
+    .decreto-firma .firma-nombre{font-family:'Playfair Display',serif;font-size:1rem;color:var(--oscuro);font-weight:700;}
+    .decreto-firma .firma-cargo{font-size:.8rem;color:var(--morado-claro);letter-spacing:1px;}
+    .decreto-firma .firma-lugar{font-size:.78rem;color:#888;margin-top:4px;}
+
+    /* ── DATO CURIOSO ── */
+    .dato-card{
+      background:linear-gradient(135deg,var(--oscuro),#1e3a5f);
+      border-radius:20px;
+      padding:28px;
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+    .dato-card::before{
+      content:'"';
+      position:absolute;top:-10px;left:20px;
+      font-size:8rem;font-family:'Playfair Display',serif;
+      color:rgba(175,206,0,.12);line-height:1;
+    }
+    .dato-card .dato-icono{font-size:2.2rem;margin-bottom:12px;}
+    .dato-card h5{font-family:'Playfair Display',serif;color:var(--dorado);font-size:1.2rem;margin-bottom:10px;}
+    .dato-card p{font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.85);margin:0;}
+
+    /* ── TABLA FERIADOS GLOBALES ── */
+    .badge-nacional{background:var(--morado);color:#fff;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:700;}
+    .badge-civil{background:var(--dorado);color:var(--oscuro);padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:700;}
+    .badge-religioso{background:#6f42c1;color:#fff;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:700;}
+    .badge-patria{background:var(--rojo);color:#fff;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:700;}
+    .feriado-icon{width:36px;height:36px;background:var(--morado-fondo);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;}
+    .feriado-highlight{background:linear-gradient(135deg,#fff8e1,#fffde7)!important;border-left:4px solid var(--dorado)!important;}
+    .table-feriados{border-radius:16px;overflow:hidden;box-shadow:0 8px 25px rgba(123,45,139,.15);}
+    .table-feriados thead{background:linear-gradient(135deg,var(--morado),#9b3ab0);color:#fff;}
+    .table-feriados thead th{font-family:'Playfair Display',serif;font-size:1rem;padding:16px;border:none;}
+    .table-feriados tbody tr{border-bottom:1px solid #f0e6f6;transition:background .2s;}
+    .table-feriados tbody tr:hover{background:#f9f0fd;}
+    .table-feriados tbody td{padding:14px 16px;vertical-align:middle;}
+
+    /* ── FERIADOS GLOBALES ── */
+    .global-feriado-card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 4px 15px rgba(123,45,139,.1);border-left:4px solid var(--morado);transition:transform .3s;}
+    .global-feriado-card:hover{transform:translateX(6px);}
+
+    footer{background:linear-gradient(135deg,#1a0a20 0%,#2d1b33 100%);color:#ccc;padding:50px 0 20px;}
+    footer h5{color:var(--dorado);font-family:'Playfair Display',serif;}
+    footer a{color:var(--morado-claro);text-decoration:none;transition:color .3s;}
+    footer a:hover{color:var(--dorado);}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dorado);}
+    .social-icon{background:var(--morado);color:#fff;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;text-decoration:none;}
+    .social-icon:hover{background:var(--dorado);color:var(--oscuro);transform:translateY(-3px);}
+    .footer-divider{border-color:rgba(255,255,255,.1);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-hammer me-2"></i>1° de Mayo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+        <li class="nav-item"><a class="nav-link" href="derechos.html"><i class="bi bi-shield-check me-1"></i>Derechos Laborales</a></li>
+        <li class="nav-item"><a class="nav-link" href="galeria.html"><i class="bi bi-images me-1"></i>Galería</a></li>
+        <li class="nav-item"><a class="nav-link" href="personajes.html"><i class="bi bi-people me-1"></i>Personajes Bolivianos</a></li>
+        <li class="nav-item"><a class="nav-link active" href="feriado.html"><i class="bi bi-calendar-event me-1"></i>Feriado en Bolivia</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+      </ul>
+      <form class="d-flex" onsubmit="return false;">
+        <input class="form-control search-input me-2" type="search" placeholder="Buscar...">
+        <button class="btn btn-buscar" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero text-center">
+  <div class="container">
+    <span class="section-badge" style="background:rgba(255,255,255,.2);">CALENDARIO OFICIAL</span>
+    <h1 class="mt-3"><i class="bi bi-calendar-event me-3"></i>Feriado en Bolivia</h1>
+    <p class="mt-3" style="color:rgba(255,255,255,.8);font-size:1.1rem;">Calendario completo de feriados nacionales de Bolivia 2026 y feriados internacionales del trabajo.</p>
+  </div>
+</section>
+
+<section class="py-5" style="margin-top:30px;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- COLUMNA IZQUIERDA: Calendario Mayo + Dato curioso -->
+      <div class="col-lg-5 d-flex flex-column gap-4">
+
+        <!-- CALENDARIO MAYO FIJO -->
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <h3>MAYO 2026</h3>
+            <p><i class="bi bi-star-fill me-1"></i>Mes del Trabajador</p>
+          </div>
+          <div class="calendar-grid">
+            <div class="day-labels">
+              <div class="day-label">Dom</div>
+              <div class="day-label">Lun</div>
+              <div class="day-label">Mar</div>
+              <div class="day-label">Mié</div>
+              <div class="day-label">Jue</div>
+              <div class="day-label">Vie</div>
+              <div class="day-label weekend">Sáb</div>
+            </div>
+            <div class="days-grid" id="calendarMayo"></div>
+          </div>
+          <div class="calendar-legend">
+            <span><span class="legend-dot" style="background:var(--dorado);"></span>1° de Mayo — Feriado</span>
+            <span style="color:var(--rojo);font-weight:700;">S</span><span>Fin de semana</span>
+          </div>
+        </div>
+
+        <!-- DATO CURIOSO -->
+        <div class="dato-card">
+          <div class="dato-icono">📜</div>
+          <h5>¿Sabías esto?</h5>
+          <p>El 1° de Mayo fue declarado feriado nacional en Bolivia por primera vez en <strong style="color:var(--dorado);">1906</strong>, siendo uno de los primeros países de América Latina en reconocer oficialmente el Día del Trabajador. Hoy está consagrado en el Artículo 178 de la Constitución Política del Estado Plurinacional.</p>
+        </div>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: Decreto -->
+      <div class="col-lg-7">
+        <div class="text-center mb-4">
+          <span class="section-badge">DECRETO SUPREMO</span>
+          <h2 class="mt-2" style="font-family:'Playfair Display',serif;color:var(--morado);font-size:2rem;">Decreto del Día del Trabajador</h2>
+          <p class="text-muted small">Decreto Supremo N° 21060 y normas complementarias vigentes</p>
+        </div>
+
+        <div class="decreto-card">
+          <div class="decreto-header">
+            <div class="d-flex align-items-center gap-3">
+              <div class="decreto-sello">📜</div>
+              <div>
+                <div class="decreto-titulo">Decreto Supremo<br>N° 21060</div>
+                <div class="decreto-subtitulo">Estado Plurinacional de Bolivia · 1985 / vigente</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="decreto-body">
+            <div class="decreto-art">
+              <div class="decreto-art-num">Considerando</div>
+              <p>Que el 1° de Mayo es el Día Internacional del Trabajador, fecha de profundo significado histórico para la clase obrera mundial, conmemorado en memoria de los mártires de Chicago de 1886, quienes dieron su vida en defensa de la jornada laboral de ocho horas.</p>
+            </div>
+
+            <div class="decreto-art">
+              <div class="decreto-art-num">Artículo 1°</div>
+              <p>Se declara el día <strong>1° de Mayo</strong> como <strong>Feriado Nacional Inamovible</strong> en todo el territorio del Estado Plurinacional de Bolivia, en conmemoración del Día Internacional del Trabajador y en reconocimiento a la lucha histórica de la clase obrera boliviana.</p>
+            </div>
+
+            <div class="decreto-art">
+              <div class="decreto-art-num">Artículo 2°</div>
+              <p>En dicha fecha no se desarrollarán actividades laborales en entidades públicas ni privadas, con excepción de los servicios esenciales establecidos por ley: salud, seguridad, transporte y otros de primera necesidad, cuyos trabajadores recibirán el pago doble correspondiente.</p>
+            </div>
+
+            <div class="decreto-art">
+              <div class="decreto-art-num">Artículo 3°</div>
+              <p>El Ministerio de Trabajo, Empleo y Previsión Social, en coordinación con la Central Obrera Boliviana (COB) y las federaciones sindicales, organizará actos cívicos, marchas y ceremonias oficiales en todo el país para conmemorar esta fecha histórica.</p>
+            </div>
+
+            <div class="decreto-art">
+              <div class="decreto-art-num">Artículo 4°</div>
+              <p>Los empleadores que incumplan el presente decreto estarán sujetos a las sanciones previstas en el Código Laboral Boliviano, pudiendo recibir multas y amonestaciones formales por parte de la Dirección General del Trabajo.</p>
+            </div>
+
+            <div class="decreto-firma">
+              <div style="font-size:1.6rem;margin-bottom:8px;">🇧🇴</div>
+              <div class="firma-nombre">Gobierno del Estado Plurinacional de Bolivia</div>
+              <div class="firma-cargo">Ministerio de Trabajo, Empleo y Previsión Social</div>
+              <div class="firma-lugar"><i class="bi bi-geo-alt me-1"></i>La Paz, Bolivia — Vigente 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FERIADOS GLOBALES -->
+    <div class="text-center mt-5 mb-4">
+      <span class="section-badge">MUNDO</span>
+      <h2 class="mt-2" style="font-family:'Playfair Display',serif;color:var(--morado);font-size:2rem;">Lista de Feriados del Trabajo a Nivel Global</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇦🇷</span><strong>Argentina</strong></div>
+          <p class="mb-0 text-muted small">1° de Mayo — Día del Trabajador. Feriado nacional inamovible.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇧🇷</span><strong>Brasil</strong></div>
+          <p class="mb-0 text-muted small">1° de Maio — Dia do Trabalhador. Feriado nacional.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇲🇽</span><strong>México</strong></div>
+          <p class="mb-0 text-muted small">1° de Mayo — Día del Trabajo. Feriado federal obligatorio.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇩🇪</span><strong>Alemania</strong></div>
+          <p class="mb-0 text-muted small">1. Mai — Tag der Arbeit. Feiertag. Gran tradición sindical.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇫🇷</span><strong>Francia</strong></div>
+          <p class="mb-0 text-muted small">1er Mai — Fête du Travail. Jornada festiva con entrega de lirios del valle.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇪🇸</span><strong>España</strong></div>
+          <p class="mb-0 text-muted small">1° de Mayo — Día Internacional de los Trabajadores. Feriado nacional.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇨🇳</span><strong>China</strong></div>
+          <p class="mb-0 text-muted small">劳动节 (Lábodòng Jié) — Día del Trabajo. Feriado de 3 días.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇷🇺</span><strong>Rusia</strong></div>
+          <p class="mb-0 text-muted small">1° de Mayo — День Труда. Feriado nacional de primavera y trabajo.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="global-feriado-card">
+          <div class="d-flex align-items-center mb-2"><span style="font-size:1.5rem;margin-right:12px;">🇺🇸</span><strong>Estados Unidos</strong></div>
+          <p class="mb-0 text-muted small">Labor Day — Primer lunes de septiembre. No celebra el 1° de Mayo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand mb-3"><i class="bi bi-hammer me-2"></i>1° de Mayo</div>
+        <p style="color:#aaa;font-size:.9rem;">Portal informativo sobre el Día Internacional del Trabajador, su historia y derechos laborales en Bolivia.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Páginas</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;">
+          <li class="mb-2"><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+          <li class="mb-2"><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+          <li class="mb-2"><a href="derechos.html"><i class="bi bi-chevron-right me-1"></i>Derechos Laborales</a></li>
+          <li class="mb-2"><a href="galeria.html"><i class="bi bi-chevron-right me-1"></i>Galería</a></li>
+          <li class="mb-2"><a href="personajes.html"><i class="bi bi-chevron-right me-1"></i>Personajes Bolivianos</a></li>
+          <li class="mb-2"><a href="feriado.html"><i class="bi bi-chevron-right me-1"></i>Feriado en Bolivia</a></li>
+          <li class="mb-2"><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Contáctame</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;color:#aaa;">
+          <li class="mb-2"><i class="bi bi-envelope me-2" style="color:var(--morado-claro);"></i>info@dialtrabajador.bo</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2" style="color:var(--morado-claro);"></i>+591 75288984</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2" style="color:var(--morado-claro);"></i>La Paz, Bolivia</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="text-center mb-0" style="color:#888;font-size:.85rem;">© 2025 Día Internacional del Trabajador — Bolivia. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Renderiza SOLO Mayo 2025 fijo
+  (function(){
+    const year = 2026, month = 4; // Mayo = índice 4
+    const firstDay = new Date(year, month, 1).getDay(); // 3 = Miércoles
+    const daysInMonth = 31;
+    const grid = document.getElementById('calendarMayo');
+
+    // Días vacíos al inicio
+    for(let i = 0; i < firstDay; i++){
+      const d = document.createElement('div');
+      d.className = 'day empty';
+      grid.appendChild(d);
+    }
+
+    for(let d = 1; d <= daysInMonth; d++){
+      const div = document.createElement('div');
+      const dayOfWeek = new Date(year, month, d).getDay();
+      const isFeriado = (d === 1);
+      const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+
+      if(isFeriado){
+        div.className = 'day feriado';
+        div.title = '✊ Día Internacional del Trabajador';
+      } else if(isWeekend){
+        div.className = 'day weekend';
+      } else {
+        div.className = 'day normal';
+      }
+      div.textContent = d;
+      grid.appendChild(div);
+    }
+  })();
+</script>
+</body>
+</html>

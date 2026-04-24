@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día Internacional del Trabajador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --morado: rgb(26, 136, 155);
+      --morado-claro: #3e7185;
+      --morado-fondo: #f3e8f9;
+      --morado-medio: #377096;
+      --dorado: #afce00;
+      --rojo: #39a1e6;
+      --oscuro: #325277;
+    }
+    body { background-color: var(--morado-fondo); font-family: 'Lato', sans-serif; }
+
+    /* NAVBAR */
+    .navbar { background: linear-gradient(135deg, var(--morado) 0%, #12593b 100%); box-shadow: 0 4px 20px rgba(123,45,139,0.4); }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--dorado) !important; }
+    .nav-link { color: #e8d5f5 !important; font-weight: 600; letter-spacing: 0.5px; transition: color 0.3s; font-size: 0.85rem; }
+    .nav-link:hover, .nav-link.active { color: var(--dorado) !important; }
+    .btn-buscar { background: var(--dorado); color: var(--oscuro); font-weight: 700; border: none; border-radius: 25px; padding: 6px 18px; font-size: 0.85rem; }
+    .btn-buscar:hover { background: #e0b020; color: var(--oscuro); }
+
+    /* HERO */
+    .hero-section {
+      min-height: 75vh;
+      background: linear-gradient(135deg, var(--morado) 0%, #9b3ab0 40%, var(--morado-claro) 100%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: #fff; text-shadow: 2px 2px 8px rgba(0,0,0,0.4); line-height: 1.1; }
+    .hero-subtitle { color: var(--dorado); font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+    .hero-img { border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); width: 100%; max-height: 420px; object-fit: cover; border: 4px solid rgba(255,255,255,0.3); }
+    .hero-date { background: var(--dorado); color: var(--oscuro); padding: 8px 20px; border-radius: 30px; font-weight: 700; display: inline-block; font-size: 0.9rem; }
+    .hero-text { color: rgba(255,255,255,0.85); font-size: 1.1rem; line-height: 1.7; }
+
+    /* FRASE */
+    .frase-section { background: linear-gradient(135deg, var(--oscuro) 0%, #3d1a4a 100%); padding: 60px 0; }
+    .frase-section blockquote { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dorado); text-align: center; border: none; font-style: italic; line-height: 1.5; }
+    .frase-section cite { color: var(--morado-claro); font-size: 1rem; font-style: normal; }
+
+    /* VIDEO */
+    .video-section { padding: 70px 0; background: var(--morado-fondo); }
+    .video-section h2 { font-family: 'Playfair Display', serif; color: var(--morado); font-size: 2.5rem; }
+    /* El wrapper aplica estilos visuales, el ratio interno maneja el iframe */
+    .video-wrapper {
+      box-shadow: 0 12px 40px rgba(123,45,139,0.25);
+      border: 3px solid var(--morado-claro);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .section-badge { background: var(--morado); color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; display: inline-block; margin-bottom: 12px; }
+
+    /* FOOTER */
+    footer { background: linear-gradient(135deg, #1a0a20 0%, #2d1b33 100%); color: #ccc; padding: 50px 0 20px; }
+    footer h5 { color: var(--dorado); font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+    footer a { color: var(--morado-claro); text-decoration: none; transition: color 0.3s; }
+    footer a:hover { color: var(--dorado); }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--dorado); }
+    .social-icon { background: var(--morado); color: #fff; width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.3s; text-decoration: none; }
+    .social-icon:hover { background: var(--dorado); color: var(--oscuro); transform: translateY(-3px); }
+    .footer-divider { border-color: rgba(255,255,255,0.1); }
+    .navbar-toggler { border-color: rgba(255,255,255,0.3); }
+    .navbar-toggler-icon { filter: invert(1); }
+    .search-form { position: relative; }
+    .search-input { border-radius: 25px; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; padding: 6px 16px; font-size: 0.85rem; }
+    .search-input::placeholder { color: rgba(255,255,255,0.5); }
+    .search-input:focus { outline: none; border-color: var(--dorado); background: rgba(255,255,255,0.15); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-hammer me-2"></i>1° de Mayo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+        <li class="nav-item"><a class="nav-link" href="derechos.html"><i class="bi bi-shield-check me-1"></i>Derechos Laborales</a></li>
+        <li class="nav-item"><a class="nav-link" href="galeria.html"><i class="bi bi-images me-1"></i>Galería</a></li>
+        <li class="nav-item"><a class="nav-link" href="personajes.html"><i class="bi bi-people me-1"></i>Personajes Bolivianos</a></li>
+        <li class="nav-item"><a class="nav-link" href="feriado.html"><i class="bi bi-calendar-event me-1"></i>Feriado en Bolivia</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+      </ul>
+      <form class="d-flex search-form">
+        <input class="form-control search-input me-2" type="search" placeholder="Buscar..." id="searchInput">
+        <button class="btn btn-buscar" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="container py-5 position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-subtitle mb-3 d-block"><i class="bi bi-hammer me-2"></i>Día Internacional</span>
+        <h1 class="hero-title mb-4">Día del<br><span style="color:var(--dorado)">Trabajador</span><br>1° de Mayo</h1>
+        <p class="hero-text mb-4">Una fecha histórica que celebra las luchas y logros del movimiento obrero mundial. Honramos a quienes construyeron el mundo con sus manos y su esfuerzo.</p>
+        <a href="historia.html" class="btn btn-buscar me-2 py-2 px-4"><i class="bi bi-clock-history me-2"></i>Conoce la Historia</a>
+        <a href="derechos.html" class="btn btn-outline-light py-2 px-4"><i class="bi bi-shield-check me-2"></i>Derechos Laborales</a>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Manifestation_may_first_1890.jpg/1200px-Manifestation_may_first_1890.jpg"
+          alt="Día del Trabajador" class="hero-img" onerror="this.src='https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700'">
+        <div class="mt-3">
+          <span class="hero-date"><i class="bi bi-calendar3 me-2"></i>1° de Mayo — Cada Año</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRASE DESTACADA -->
+<section class="frase-section">
+  <div class="container">
+    <blockquote class="mb-2">
+      "La dignidad del trabajo no tiene fronteras, el obrero que labora construye la historia."
+    </blockquote>
+    <p class="text-center"><cite>— Movimiento Obrero Internacional</cite></p>
+  </div>
+</section>
+
+<!-- CARDS INFO -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">¿POR QUÉ CELEBRAMOS?</span>
+      <h2 class="mt-2" style="font-family:'Playfair Display',serif; color:var(--morado); font-size:2.2rem;">La Lucha que Cambió el Mundo</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius:16px; border-top:4px solid var(--morado) !important;">
+          <div class="card-body p-4 text-center">
+            <div style="font-size:3rem; margin-bottom:12px;">✊</div>
+            <h5 style="font-family:'Playfair Display',serif; color:var(--morado);">Haymarket, 1886</h5>
+            <p class="text-muted">En Chicago, trabajadores exigieron la jornada de 8 horas. Su sacrificio fundó la base del movimiento obrero moderno.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius:16px; border-top:4px solid var(--dorado) !important;">
+          <div class="card-body p-4 text-center">
+            <div style="font-size:3rem; margin-bottom:12px;">⚖️</div>
+            <h5 style="font-family:'Playfair Display',serif; color:var(--morado);">Derechos Conquistados</h5>
+            <p class="text-muted">Vacaciones pagadas, salario mínimo, seguro social y más. Todo fue ganado por trabajadores que no se rindieron.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius:16px; border-top:4px solid var(--rojo) !important;">
+          <div class="card-body p-4 text-center">
+            <div style="font-size:3rem; margin-bottom:12px;">🌍</div>
+            <h5 style="font-family:'Playfair Display',serif; color:var(--morado);">Celebración Global</h5>
+            <p class="text-muted">Más de 160 países celebran esta fecha. En Bolivia es feriado nacional de profundo significado histórico y social.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand mb-3"><i class="bi bi-hammer me-2"></i>1° de Mayo</div>
+        <p style="color:#aaa; font-size:0.9rem;">Portal informativo sobre el Día Internacional del Trabajador, su historia, derechos laborales y celebración en Bolivia.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Páginas</h5>
+        <ul class="list-unstyled" style="font-size:0.9rem;">
+          <li class="mb-2"><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+          <li class="mb-2"><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+          <li class="mb-2"><a href="derechos.html"><i class="bi bi-chevron-right me-1"></i>Derechos Laborales</a></li>
+          <li class="mb-2"><a href="galeria.html"><i class="bi bi-chevron-right me-1"></i>Galería</a></li>
+          <li class="mb-2"><a href="personajes.html"><i class="bi bi-chevron-right me-1"></i>Personajes Bolivianos</a></li>
+          <li class="mb-2"><a href="feriado.html"><i class="bi bi-chevron-right me-1"></i>Feriado en Bolivia</a></li>
+          <li class="mb-2"><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Contáctame</h5>
+        <ul class="list-unstyled" style="font-size:0.9rem; color:#aaa;">
+          <li class="mb-2"><i class="bi bi-envelope me-2" style="color:var(--morado-claro);"></i>info@dialtrabajador.bo</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2" style="color:var(--morado-claro);"></i>+591 2 000-0000</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2" style="color:var(--morado-claro);"></i>La Paz, Bolivia</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="text-center mb-0" style="color:#888; font-size:0.85rem;">© 2025 Día Internacional del Trabajador — Bolivia. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.querySelector('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const val = document.getElementById('searchInput').value.trim().toLowerCase();
+    const pages = {historia:['historia','chicago','haymarket','1886'],derechos:['derechos','trabajo','salario','jornada'],galeria:['galeria','fotos','imagenes'],personajes:['personajes','bolivianos','dirigentes'],feriado:['feriado','calendario','bolivia'],contacto:['contacto','mensaje','email']};
+    for(const [page, kw] of Object.entries(pages)){
+      if(kw.some(k => val.includes(k))){ window.location.href = page+'.html'; return; }
+    }
+    alert('Busca: historia, derechos, galería, personajes, feriado o contacto');
+  });
+</script>
+</body>
+</html>

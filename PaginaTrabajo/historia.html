@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historia — Día del Trabajador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --morado: rgb(26, 136, 155);
+      --morado-claro: #3e7185;
+      --morado-fondo: #f3e8f9;
+      --morado-medio: #377096;
+      --dorado: #afce00;
+      --rojo: #39a1e6;
+      --oscuro: #325277;
+    }
+    body{background-color:var(--morado-fondo);font-family:'Lato',sans-serif;}
+    .navbar{background:linear-gradient(135deg,var(--morado) 0%,#4a1259 100%);box-shadow:0 4px 20px rgba(123,45,139,0.4);}
+    .navbar-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dorado)!important;}
+    .nav-link{color:#e8d5f5!important;font-weight:600;letter-spacing:.5px;transition:color .3s;font-size:.85rem;}
+    .nav-link:hover,.nav-link.active{color:var(--dorado)!important;}
+    .btn-buscar{background:var(--dorado);color:var(--oscuro);font-weight:700;border:none;border-radius:25px;padding:6px 18px;font-size:.85rem;}
+    .search-input{border-radius:25px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:6px 16px;font-size:.85rem;}
+    .search-input::placeholder{color:rgba(255,255,255,.5);}
+    .search-input:focus{outline:none;border-color:var(--dorado);}
+    .navbar-toggler{border-color:rgba(255,255,255,.3);}
+    .navbar-toggler-icon{filter:invert(1);}
+
+    /* HERO */
+    .page-hero{background:linear-gradient(135deg,var(--morado),#9b3ab0);padding:70px 0 50px;position:relative;overflow:hidden;}
+    .page-hero::after{content:'';position:absolute;bottom:-40px;left:0;right:0;height:80px;background:var(--morado-fondo);clip-path:ellipse(55% 100% at 50% 100%);}
+    .page-hero h1{font-family:'Playfair Display',serif;color:#fff;font-size:3rem;font-weight:900;}
+    .page-hero p{color:rgba(255,255,255,.8);font-size:1.1rem;}
+    .section-badge{background:var(--morado);color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700;letter-spacing:1px;display:inline-block;margin-bottom:12px;}
+
+    /* TIMELINE */
+    .timeline{position:relative;padding:20px 0;}
+    .timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--morado),var(--morado-claro));transform:translateX(-50%);border-radius:2px;}
+    .timeline-item{display:flex;margin-bottom:50px;position:relative;}
+    .timeline-item:nth-child(odd){flex-direction:row-reverse;}
+    .timeline-content{width:calc(50% - 40px);background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(123,45,139,.15);border-top:4px solid var(--morado);transition:transform .3s;}
+    .timeline-content:hover{transform:translateY(-4px);}
+    .timeline-item:nth-child(even) .timeline-content{margin-left:40px;}
+    .timeline-item:nth-child(odd) .timeline-content{margin-right:40px;}
+    .timeline-dot{position:absolute;left:50%;top:20px;width:50px;height:50px;background:var(--morado);border-radius:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;color:var(--dorado);font-weight:900;font-size:.85rem;font-family:'Playfair Display',serif;border:4px solid var(--morado-fondo);box-shadow:0 4px 15px rgba(123,45,139,.4);z-index:1;}
+    .timeline-year{color:var(--morado);font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;margin-bottom:6px;}
+    .timeline-content h5{color:var(--oscuro);font-weight:700;margin-bottom:8px;}
+    .timeline-content p{color:#666;font-size:.9rem;line-height:1.6;margin:0;}
+    .timeline-img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:14px;}
+
+    @media(max-width:768px){
+      .timeline::before{left:24px;}
+      .timeline-item,.timeline-item:nth-child(odd){flex-direction:column!important;}
+      .timeline-content,.timeline-item:nth-child(odd) .timeline-content,.timeline-item:nth-child(even) .timeline-content{width:calc(100% - 60px);margin-left:60px!important;margin-right:0!important;}
+      .timeline-dot{left:24px;}
+    }
+
+    footer{background:linear-gradient(135deg,#1a0a20 0%,#2d1b33 100%);color:#ccc;padding:50px 0 20px;}
+    footer h5{color:var(--dorado);font-family:'Playfair Display',serif;font-size:1.2rem;}
+    footer a{color:var(--morado-claro);text-decoration:none;transition:color .3s;}
+    footer a:hover{color:var(--dorado);}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dorado);}
+    .social-icon{background:var(--morado);color:#fff;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;text-decoration:none;}
+    .social-icon:hover{background:var(--dorado);color:var(--oscuro);transform:translateY(-3px);}
+    .footer-divider{border-color:rgba(255,255,255,.1);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-hammer me-2"></i>1° de Mayo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link active" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+        <li class="nav-item"><a class="nav-link" href="derechos.html"><i class="bi bi-shield-check me-1"></i>Derechos Laborales</a></li>
+        <li class="nav-item"><a class="nav-link" href="galeria.html"><i class="bi bi-images me-1"></i>Galería</a></li>
+        <li class="nav-item"><a class="nav-link" href="personajes.html"><i class="bi bi-people me-1"></i>Personajes Bolivianos</a></li>
+        <li class="nav-item"><a class="nav-link" href="feriado.html"><i class="bi bi-calendar-event me-1"></i>Feriado en Bolivia</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+      </ul>
+      <form class="d-flex" onsubmit="return false;">
+        <input class="form-control search-input me-2" type="search" placeholder="Buscar...">
+        <button class="btn btn-buscar" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero text-center">
+  <div class="container">
+    <span class="section-badge mb-3 d-inline-block" style="background:rgba(255,255,255,.2);">LÍNEA DE TIEMPO</span>
+    <h1><i class="bi bi-clock-history me-3"></i>Historia del 1° de Mayo</h1>
+    <p class="mt-3 mx-auto" style="max-width:600px;">Un recorrido por los hitos más importantes que dieron origen a la celebración del Día Internacional del Trabajador.</p>
+  </div>
+</section>
+
+<section class="py-5" style="margin-top:30px;">
+  <div class="container">
+    <div class="timeline">
+
+      <!-- 1886 -->
+      <div class="timeline-item">
+        <div class="timeline-dot">1886</div>
+        <div class="timeline-content">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Manifestation_may_first_1890.jpg/600px-Manifestation_may_first_1890.jpg"
+            alt="Haymarket 1886" class="timeline-img" onerror="this.style.display='none'">
+          <div class="timeline-year">1886</div>
+          <h5>La Huelga de Chicago</h5>
+          <p>El 1 de mayo de 1886, más de 300.000 trabajadores estadounidenses iniciaron una huelga general exigiendo la jornada laboral de 8 horas. El movimiento obrero cambiaría para siempre.</p>
+        </div>
+      </div>
+
+      <!-- 1886 Haymarket -->
+      <div class="timeline-item">
+        <div class="timeline-dot">May</div>
+        <div class="timeline-content">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Haymarket_square.jpg/600px-Haymarket_square.jpg"
+            alt="Haymarket Massacre" class="timeline-img" onerror="this.style.display='none'">
+          <div class="timeline-year">4 May 1886</div>
+          <h5>Masacre de Haymarket</h5>
+          <p>Durante una manifestación pacífica en la Plaza Haymarket de Chicago, una bomba estalló causando muertes entre policías y obreros. Este suceso marcó a todo el movimiento obrero.</p>
+        </div>
+      </div>
+
+      <!-- 1889 -->
+      <div class="timeline-item">
+        <div class="timeline-dot">1889</div>
+        <div class="timeline-content">
+          <div class="timeline-year">1889</div>
+          <h5>La Internacional Socialista</h5>
+          <p>El Congreso Obrero Internacional de París, convocado por la Segunda Internacional, declaró el 1 de mayo como el Día Internacional del Trabajador en homenaje a los mártires de Chicago.</p>
+        </div>
+      </div>
+
+      <!-- 1890 -->
+      <div class="timeline-item">
+        <div class="timeline-dot">1890</div>
+        <div class="timeline-content">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Manifestation_may_first_1890.jpg/600px-Manifestation_may_first_1890.jpg"
+            alt="Primera celebración 1890" class="timeline-img" onerror="this.style.display='none'">
+          <div class="timeline-year">1890</div>
+          <h5>Primera Celebración Mundial</h5>
+          <p>El 1 de mayo de 1890 se celebró por primera vez en todo el mundo como el Día del Trabajador. Millones de obreros se manifestaron en Europa, América y otras partes del planeta.</p>
+        </div>
+      </div>
+
+      <!-- 1919 -->
+      <div class="timeline-item">
+        <div class="timeline-dot">1919</div>
+        <div class="timeline-content">
+          <div class="timeline-year">1919</div>
+          <h5>Jornada de 8 Horas Legalmente</h5>
+          <p>La Organización Internacional del Trabajo (OIT) fue fundada y consagró la jornada de 8 horas como derecho fundamental. La lucha de décadas había dado resultado.</p>
+        </div>
+      </div>
+
+      <!-- 1950s -->
+      <div class="timeline-item">
+        <div class="timeline-dot">1950</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Años 50</div>
+          <h5>Expansión del Movimiento Sindical</h5>
+          <p>Los sindicatos se fortalecieron en todo el mundo. En Bolivia, la Central Obrera Boliviana (COB) fue fundada en 1952 como máximo organismo del movimiento obrero nacional.</p>
+        </div>
+      </div>
+
+      <!-- Actualidad -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="font-size:.7rem;">HOY</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Hoy</div>
+          <h5>Celebración Global y Nuevos Retos</h5>
+          <p>Más de 160 países celebran el 1° de Mayo. Los trabajadores continúan luchando por salarios justos, igualdad de género en el trabajo, economía digital y protección de sus derechos.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand mb-3"><i class="bi bi-hammer me-2"></i>1° de Mayo</div>
+        <p style="color:#aaa;font-size:.9rem;">Portal informativo sobre el Día Internacional del Trabajador, su historia y derechos laborales en Bolivia.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Páginas</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;">
+          <li class="mb-2"><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+          <li class="mb-2"><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+          <li class="mb-2"><a href="derechos.html"><i class="bi bi-chevron-right me-1"></i>Derechos Laborales</a></li>
+          <li class="mb-2"><a href="galeria.html"><i class="bi bi-chevron-right me-1"></i>Galería</a></li>
+          <li class="mb-2"><a href="personajes.html"><i class="bi bi-chevron-right me-1"></i>Personajes Bolivianos</a></li>
+          <li class="mb-2"><a href="feriado.html"><i class="bi bi-chevron-right me-1"></i>Feriado en Bolivia</a></li>
+          <li class="mb-2"><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Contáctame</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;color:#aaa;">
+          <li class="mb-2"><i class="bi bi-envelope me-2" style="color:var(--morado-claro);"></i>info@dialtrabajador.bo</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2" style="color:var(--morado-claro);"></i>+591 2 000-0000</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2" style="color:var(--morado-claro);"></i>La Paz, Bolivia</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="text-center mb-0" style="color:#888;font-size:.85rem;">© 2025 Día Internacional del Trabajador — Bolivia. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

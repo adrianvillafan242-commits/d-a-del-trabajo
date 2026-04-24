@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personajes Bolivianos — Día del Trabajador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+     :root {
+      --morado: rgb(26, 136, 155);
+      --morado-claro: #3e7185;
+      --morado-fondo: #f3e8f9;
+      --morado-medio: #377096;
+      --dorado: #afce00;
+      --rojo: #39a1e6;
+      --oscuro: #325277;
+    }
+    body{background-color:var(--morado-fondo);font-family:'Lato',sans-serif;}
+    .navbar{background:linear-gradient(135deg,var(--morado) 0%,#4a1259 100%);box-shadow:0 4px 20px rgba(123,45,139,0.4);}
+    .navbar-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dorado)!important;}
+    .nav-link{color:#e8d5f5!important;font-weight:600;font-size:.85rem;transition:color .3s;}
+    .nav-link:hover,.nav-link.active{color:var(--dorado)!important;}
+    .btn-buscar{background:var(--dorado);color:var(--oscuro);font-weight:700;border:none;border-radius:25px;padding:6px 18px;font-size:.85rem;}
+    .search-input{border-radius:25px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:6px 16px;font-size:.85rem;}
+    .search-input::placeholder{color:rgba(255,255,255,.5);}
+    .navbar-toggler{border-color:rgba(255,255,255,.3);}
+    .navbar-toggler-icon{filter:invert(1);}
+    .page-hero{background:linear-gradient(135deg,var(--morado),#9b3ab0);padding:70px 0 50px;position:relative;overflow:hidden;}
+    .page-hero::after{content:'';position:absolute;bottom:-40px;left:0;right:0;height:80px;background:var(--morado-fondo);clip-path:ellipse(55% 100% at 50% 100%);}
+    .page-hero h1{font-family:'Playfair Display',serif;color:#fff;font-size:3rem;font-weight:900;}
+    .section-badge{background:var(--morado);color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700;letter-spacing:1px;display:inline-block;margin-bottom:12px;}
+    .personaje-card{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 8px 30px rgba(123,45,139,.2);height:280px;transition:transform .3s;}
+    .personaje-card:hover{transform:translateY(-6px);}
+    .personaje-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .personaje-card:hover img{transform:scale(1.08);}
+    .personaje-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(45,27,51,.92) 0%,rgba(45,27,51,.3) 50%,transparent 100%);transition:background .4s;}
+    .personaje-card:hover .personaje-overlay{background:linear-gradient(to top,rgba(123,45,139,.97) 0%,rgba(123,45,139,.7) 60%,rgba(123,45,139,.1) 100%);}
+    .personaje-info{position:absolute;bottom:0;left:0;right:0;padding:20px;color:#fff;transition:all .4s;}
+    .personaje-nombre{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:4px;color:#fff;}
+    .personaje-rol{font-size:.8rem;color:var(--dorado);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+    .personaje-desc{font-size:.85rem;line-height:1.5;color:rgba(255,255,255,.9);max-height:0;overflow:hidden;transition:max-height .5s ease,margin-top .3s;margin-top:0;}
+    .personaje-card:hover .personaje-desc{max-height:120px;margin-top:10px;}
+    .personaje-badge{position:absolute;top:14px;right:14px;background:var(--dorado);color:var(--oscuro);font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px;}
+    footer{background:linear-gradient(135deg,#1a0a20 0%,#2d1b33 100%);color:#ccc;padding:50px 0 20px;}
+    footer h5{color:var(--dorado);font-family:'Playfair Display',serif;}
+    footer a{color:var(--morado-claro);text-decoration:none;transition:color .3s;}
+    footer a:hover{color:var(--dorado);}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dorado);}
+    .social-icon{background:var(--morado);color:#fff;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;text-decoration:none;}
+    .social-icon:hover{background:var(--dorado);color:var(--oscuro);transform:translateY(-3px);}
+    .footer-divider{border-color:rgba(255,255,255,.1);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-hammer me-2"></i>1° de Mayo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+        <li class="nav-item"><a class="nav-link" href="derechos.html"><i class="bi bi-shield-check me-1"></i>Derechos Laborales</a></li>
+        <li class="nav-item"><a class="nav-link" href="galeria.html"><i class="bi bi-images me-1"></i>Galería</a></li>
+        <li class="nav-item"><a class="nav-link active" href="personajes.html"><i class="bi bi-people me-1"></i>Personajes Bolivianos</a></li>
+        <li class="nav-item"><a class="nav-link" href="feriado.html"><i class="bi bi-calendar-event me-1"></i>Feriado en Bolivia</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+      </ul>
+      <form class="d-flex" onsubmit="return false;">
+        <input class="form-control search-input me-2" type="search" placeholder="Buscar...">
+        <button class="btn btn-buscar" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero text-center">
+  <div class="container">
+    <span class="section-badge" style="background:rgba(255,255,255,.2);">HÉROES DEL TRABAJO</span>
+    <h1 class="mt-3"><i class="bi bi-people me-3"></i>Personajes Bolivianos</h1>
+    <p class="mt-3" style="color:rgba(255,255,255,.8);font-size:1.1rem;">Dirigentes sindicales y líderes obreros que marcaron la historia del movimiento laboral en Bolivia.</p>
+  </div>
+</section>
+
+
+<section class="py-5" style="margin-top:30px;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">GALERÍA DE PERSONAJES</span>
+      <h2 class="mt-2" style="font-family:'Playfair Display',serif;color:var(--morado);font-size:2.2rem;">Líderes del Movimiento Obrero</h2>
+      <p class="text-muted">Pasa el cursor sobre cada imagen para ver su descripción</p>
+    </div>
+    <div class="row g-4">
+
+     
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\images.webp" alt="Juan Lechín Oquendo">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge"><i class="bi bi-star-fill me-1"></i>Ícono</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Juan Lechín Oquendo</div>
+            <div class="personaje-rol">Líder Sindical / Fundador COB</div>
+            <div class="personaje-desc">Fundador y máximo dirigente de la Central Obrera Boliviana (COB) en 1952. Luchó durante décadas por los derechos de los mineros y obreros bolivianos. Fue una figura central en la Revolución Nacional de 1952.</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\images (1).webp" alt="Domitila Barrios">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge" style="background:var(--morado-claro);color:#fff;"><i class="bi bi-gender-female me-1"></i>Mujer</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Domitila Barrios</div>
+            <div class="personaje-rol">Dirigente Minera y Feminista</div>
+            <div class="personaje-desc">Líder del Comité de Amas de Casa de Siglo XX. Participó en la histórica huelga de hambre de 1978 que forzó la amnistía general. Representó a Bolivia ante la ONU y fue voz de las mujeres trabajadoras.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\images.jfif" alt="Simón Patiño">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge" style="background:#e63946;color:#fff;"><i class="bi bi-building me-1"></i>Empresario</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Simón I. Patiño</div>
+            <div class="personaje-rol">Magnate de la Minería</div>
+            <div class="personaje-desc">El "Rey del Estaño" que transformó la economía boliviana. Su figura simboliza tanto el poder económico como las condiciones de trabajo en las minas que motivaron las luchas obreras de principios del siglo XX.</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\images (1).jfif" alt="Luis Espinal Camps">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge"><i class="bi bi-star-fill me-1"></i>Pionero</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Luis Espinal Camps</div>
+            <div class="personaje-rol">Sacerdote y Activista</div>
+            <div class="personaje-desc">Sacerdote jesuita y periodista que defendió los derechos de los trabajadores y los más pobres de Bolivia. Fue asesinado en 1980 por su defensa de los derechos humanos y laborales. Beatificado por el Papa Francisco.</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\images (2).jfif" alt="Lidia Gueiler Tejada">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge" style="background:var(--morado-claro);color:#fff;"><i class="bi bi-gender-female me-1"></i>Lideresa</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Lidia Gueiler Tejada</div>
+            <div class="personaje-rol">Política y Primera Presidenta</div>
+            <div class="personaje-desc">Primera mujer en ser Presidenta de Bolivia (1979-1980). Vinculada al movimiento obrero y defensa de derechos de la clase trabajadora. Su liderazgo abrió camino a la participación femenina en la política boliviana.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONAJE 6 → cambia src="IMAGEN-PERSONAJE-6" -->
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\Cuarta_internacional.svg" alt="Arturo Álvarez Plata">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge"><i class="bi bi-award me-1"></i>Histórico</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Arturo Álvarez Plata</div>
+            <div class="personaje-rol">Fundador del Partido Obrero</div>
+            <div class="personaje-desc">Cofundador del Partido Obrero Revolucionario (POR) en 1934. Impulsó la organización sindical y la conciencia de clase entre los trabajadores mineros y fabriles de Bolivia en las décadas de 1930 y 1940.</div>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\Federico_Escobar.jpg" alt="Federico Escobar">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge"><i class="bi bi-gem me-1"></i>Minero</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Federico Escobar</div>
+            <div class="personaje-rol">Dirigente Minero de Colquiri</div>
+            <div class="personaje-desc">Legendario dirigente minero de Colquiri que organizó a los trabajadores del estaño en sindicatos fuertes. Su lucha influyó directamente en la nacionalización de las minas bolivianas en 1952.</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\images (3).jfif" alt="Nazario Pardo Valle">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge" style="background:#e63946;color:#fff;"><i class="bi bi-factory me-1"></i>Fabril</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Nazario Pardo Valle</div>
+            <div class="personaje-rol">Dirigente Fabril de La Paz</div>
+            <div class="personaje-desc">Dirigente histórico de la Federación de Fabriles de La Paz. Luchó por mejores condiciones de trabajo en las fábricas textiles y de manufactura. Impulsó el seguro social obligatorio para los trabajadores industriales.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6">
+        <div class="personaje-card">
+          <img src="imgs2\images (4).jfif" alt="Los Mártires de Catavi">
+          <div class="personaje-overlay"></div>
+          <div class="personaje-badge"><i class="bi bi-people-fill me-1"></i>Colectivo</div>
+          <div class="personaje-info">
+            <div class="personaje-nombre">Los Mártires de Catavi</div>
+            <div class="personaje-rol">Masacre Minera de 1942</div>
+            <div class="personaje-desc">El 21 de diciembre de 1942, soldados dispararon contra mineros en huelga en Catavi, Potosí. Este hecho sacudió la conciencia nacional y aceleró el proceso político que llevó a la Revolución de 1952 y la nacionalización de las minas.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand mb-3"><i class="bi bi-hammer me-2"></i>1° de Mayo</div>
+        <p style="color:#aaa;font-size:.9rem;">Portal informativo sobre el Día Internacional del Trabajador, su historia y derechos laborales en Bolivia.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Páginas</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;">
+          <li class="mb-2"><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+          <li class="mb-2"><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+          <li class="mb-2"><a href="derechos.html"><i class="bi bi-chevron-right me-1"></i>Derechos Laborales</a></li>
+          <li class="mb-2"><a href="galeria.html"><i class="bi bi-chevron-right me-1"></i>Galería</a></li>
+          <li class="mb-2"><a href="personajes.html"><i class="bi bi-chevron-right me-1"></i>Personajes Bolivianos</a></li>
+          <li class="mb-2"><a href="feriado.html"><i class="bi bi-chevron-right me-1"></i>Feriado en Bolivia</a></li>
+          <li class="mb-2"><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Contáctame</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;color:#aaa;">
+          <li class="mb-2"><i class="bi bi-envelope me-2" style="color:var(--morado-claro);"></i>info@dialtrabajador.bo</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2" style="color:var(--morado-claro);"></i>+591 2 000-0000</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2" style="color:var(--morado-claro);"></i>La Paz, Bolivia</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="text-center mb-0" style="color:#888;font-size:.85rem;">© 2025 Día Internacional del Trabajador — Bolivia. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

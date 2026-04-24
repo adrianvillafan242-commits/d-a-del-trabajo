@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto — Día del Trabajador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+     :root {
+      --morado: rgb(26, 136, 155);
+      --morado-claro: #3e7185;
+      --morado-fondo: #f3e8f9;
+      --morado-medio: #377096;
+      --dorado: #afce00;
+      --rojo: #39a1e6;
+      --oscuro: #325277;
+    }
+    body{background-color:var(--morado-fondo);font-family:'Lato',sans-serif;}
+    .navbar{background:linear-gradient(135deg,var(--morado) 0%,#4a1259 100%);box-shadow:0 4px 20px rgba(123,45,139,0.4);}
+    .navbar-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dorado)!important;}
+    .nav-link{color:#e8d5f5!important;font-weight:600;font-size:.85rem;transition:color .3s;}
+    .nav-link:hover,.nav-link.active{color:var(--dorado)!important;}
+    .btn-buscar{background:var(--dorado);color:var(--oscuro);font-weight:700;border:none;border-radius:25px;padding:6px 18px;font-size:.85rem;}
+    .search-input{border-radius:25px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:6px 16px;font-size:.85rem;}
+    .search-input::placeholder{color:rgba(255,255,255,.5);}
+    .navbar-toggler{border-color:rgba(255,255,255,.3);}
+    .navbar-toggler-icon{filter:invert(1);}
+
+    .page-hero{background:linear-gradient(135deg,var(--morado),#9b3ab0);padding:70px 0 50px;position:relative;overflow:hidden;}
+    .page-hero::after{content:'';position:absolute;bottom:-40px;left:0;right:0;height:80px;background:var(--morado-fondo);clip-path:ellipse(55% 100% at 50% 100%);}
+    .page-hero h1{font-family:'Playfair Display',serif;color:#fff;font-size:3rem;font-weight:900;}
+    .section-badge{background:var(--morado);color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700;letter-spacing:1px;display:inline-block;margin-bottom:12px;}
+
+    /* FORMULARIO */
+    .contact-card{background:#fff;border-radius:20px;box-shadow:0 15px 50px rgba(123,45,139,.18);overflow:hidden;}
+    .contact-left{background:linear-gradient(135deg,var(--morado),#4a1259);padding:40px;color:#fff;}
+    .contact-left h3{font-family:'Playfair Display',serif;color:var(--dorado);font-size:1.8rem;}
+    .contact-info-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;}
+    .contact-info-icon{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+    .contact-info-text small{color:rgba(255,255,255,.6);display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;}
+    .contact-info-text strong{color:#fff;font-size:.95rem;}
+    .contact-right{padding:40px;}
+    .form-label{font-weight:700;color:var(--oscuro);font-size:.9rem;}
+    .form-control,.form-select{border:2px solid #e8d5f5;border-radius:10px;padding:12px 16px;font-size:.9rem;transition:all .3s;}
+    .form-control:focus,.form-select:focus{border-color:var(--morado);box-shadow:0 0 0 4px rgba(123,45,139,.12);outline:none;}
+    .btn-enviar{background:linear-gradient(135deg,var(--morado),#9b3ab0);color:#fff;border:none;border-radius:12px;padding:14px 32px;font-weight:700;font-size:1rem;width:100%;transition:all .3s;letter-spacing:.5px;}
+    .btn-enviar:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(123,45,139,.4);color:#fff;}
+    .social-contact a{background:rgba(255,255,255,.15);color:#fff;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .3s;text-decoration:none;}
+    .social-contact a:hover{background:var(--dorado);color:var(--oscuro);transform:translateY(-3px);}
+    .alert-success-custom{background:linear-gradient(135deg,#d4edda,#c3e6cb);border:2px solid #28a745;border-radius:12px;color:#155724;padding:16px;}
+    .required-star{color:#e63946;}
+    .char-count{font-size:.75rem;color:#aaa;text-align:right;}
+
+    /* MAP PLACEHOLDER */
+    .map-placeholder{background:linear-gradient(135deg,#e8d5f5,#d4aae8);border-radius:16px;height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px dashed var(--morado-claro);}
+
+    footer{background:linear-gradient(135deg,#1a0a20 0%,#2d1b33 100%);color:#ccc;padding:50px 0 20px;}
+    footer h5{color:var(--dorado);font-family:'Playfair Display',serif;}
+    footer a{color:var(--morado-claro);text-decoration:none;transition:color .3s;}
+    footer a:hover{color:var(--dorado);}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dorado);}
+    .social-icon{background:var(--morado);color:#fff;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;text-decoration:none;}
+    .social-icon:hover{background:var(--dorado);color:var(--oscuro);transform:translateY(-3px);}
+    .footer-divider{border-color:rgba(255,255,255,.1);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-hammer me-2"></i>1° de Mayo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+        <li class="nav-item"><a class="nav-link" href="derechos.html"><i class="bi bi-shield-check me-1"></i>Derechos Laborales</a></li>
+        <li class="nav-item"><a class="nav-link" href="galeria.html"><i class="bi bi-images me-1"></i>Galería</a></li>
+        <li class="nav-item"><a class="nav-link" href="personajes.html"><i class="bi bi-people me-1"></i>Personajes Bolivianos</a></li>
+        <li class="nav-item"><a class="nav-link" href="feriado.html"><i class="bi bi-calendar-event me-1"></i>Feriado en Bolivia</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+      </ul>
+      <form class="d-flex" onsubmit="return false;">
+        <input class="form-control search-input me-2" type="search" placeholder="Buscar...">
+        <button class="btn btn-buscar" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero text-center">
+  <div class="container">
+    <span class="section-badge" style="background:rgba(255,255,255,.2);">CONECTEMOS</span>
+    <h1 class="mt-3"><i class="bi bi-envelope-heart me-3"></i>Contacto</h1>
+    <p class="mt-3" style="color:rgba(255,255,255,.8);font-size:1.1rem;">¿Tienes preguntas, sugerencias o quieres colaborar? Escríbenos, estamos para escucharte.</p>
+  </div>
+</section>
+
+<section class="py-5" style="margin-top:30px;">
+  <div class="container">
+    <div id="successMsg" class="alert-success-custom mb-4 d-none">
+      <i class="bi bi-check-circle-fill me-2"></i><strong>¡Mensaje enviado con éxito!</strong> Te responderemos a la brevedad. Gracias por contactarnos.
+    </div>
+    <div class="contact-card">
+      <div class="row g-0">
+        <!-- LADO IZQUIERDO -->
+        <div class="col-lg-4 contact-left">
+          <h3 class="mb-4">Conectemos</h3>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-envelope"></i></div>
+            <div class="contact-info-text">
+              <small>Email</small>
+              <strong>info@dialtrabajador.bo</strong>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-telephone"></i></div>
+            <div class="contact-info-text">
+              <small>Teléfono</small>
+              <strong>+591 75288984</strong>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-geo-alt"></i></div>
+            <div class="contact-info-text">
+              <small>Ubicación</small>
+              <strong>La Paz, Bolivia</strong>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-clock"></i></div>
+            <div class="contact-info-text">
+              <small>Horario de atención</small>
+              <strong>Lun–Vie: 9:00 – 18:00</strong>
+            </div>
+          </div>
+          <hr style="border-color:rgba(255,255,255,.2);margin:24px 0;">
+          <p style="color:rgba(255,255,255,.7);font-size:.85rem;margin-bottom:14px;">Síguenos en redes sociales:</p>
+          <div class="social-contact d-flex gap-2">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+          <div class="map-placeholder mt-4">
+            <i class="bi bi-geo-alt" style="font-size:2.5rem;color:var(--morado);"></i>
+            <p style="color:var(--morado);font-weight:700;margin-top:8px;margin-bottom:0;">La Paz, Bolivia</p>
+            <small style="color:#888;">Mapa de ubicación</small>
+          </div>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="col-lg-8 contact-right">
+          <div class="text-center mb-4">
+            <span class="section-badge">FORMULARIO</span>
+            <h2 class="mt-2" style="font-family:'Playfair Display',serif;color:var(--morado);font-size:2rem;">Envíanos un Mensaje</h2>
+          </div>
+          <div id="contactForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nombre completo <span class="required-star">*</span></label>
+                <input type="text" class="form-control" id="nombre" placeholder="Ej: Juan Pérez" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Apellido <span class="required-star">*</span></label>
+                <input type="text" class="form-control" id="apellido" placeholder="Ej: Mamani">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Correo electrónico <span class="required-star">*</span></label>
+                <input type="email" class="form-control" id="email" placeholder="tuemail@ejemplo.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" id="telefono" placeholder="+591 7 000-0000">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Asunto <span class="required-star">*</span></label>
+                <select class="form-select" id="asunto" required>
+                  <option value="" disabled selected>Selecciona el motivo de contacto</option>
+                  <option>Consulta sobre derechos laborales</option>
+                  <option>Información sobre el 1° de Mayo</option>
+                  <option>Colaboración o aporte de contenido</option>
+                  <option>Reporte de error en el sitio</option>
+                  <option>Sugerencias y mejoras</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Mensaje <span class="required-star">*</span></label>
+                <textarea class="form-control" id="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." maxlength="500" oninput="updateCharCount()" required></textarea>
+                <div class="char-count" id="charCount">0 / 500 caracteres</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="terminos" required>
+                  <label class="form-check-label" for="terminos" style="font-size:.85rem;color:#666;">
+                    Acepto la <a href="#" style="color:var(--morado);">política de privacidad</a> y el tratamiento de mis datos personales.
+                  </label>
+                </div>
+              </div>
+              <div class="col-12 mt-2">
+                <button class="btn btn-enviar" onclick="enviarMensaje()">
+                  <i class="bi bi-send me-2"></i>Enviar Mensaje
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand mb-3"><i class="bi bi-hammer me-2"></i>1° de Mayo</div>
+        <p style="color:#aaa;font-size:.9rem;">Portal informativo sobre el Día Internacional del Trabajador, su historia y derechos laborales en Bolivia.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Páginas</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;">
+          <li class="mb-2"><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+          <li class="mb-2"><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+          <li class="mb-2"><a href="derechos.html"><i class="bi bi-chevron-right me-1"></i>Derechos Laborales</a></li>
+          <li class="mb-2"><a href="galeria.html"><i class="bi bi-chevron-right me-1"></i>Galería</a></li>
+          <li class="mb-2"><a href="personajes.html"><i class="bi bi-chevron-right me-1"></i>Personajes Bolivianos</a></li>
+          <li class="mb-2"><a href="feriado.html"><i class="bi bi-chevron-right me-1"></i>Feriado en Bolivia</a></li>
+          <li class="mb-2"><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Contáctame</h5>
+        <ul class="list-unstyled" style="font-size:.9rem;color:#aaa;">
+          <li class="mb-2"><i class="bi bi-envelope me-2" style="color:var(--morado-claro);"></i>info@dialtrabajador.bo</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2" style="color:var(--morado-claro);"></i>+591 75288984</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2" style="color:var(--morado-claro);"></i>La Paz, Bolivia</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <p class="text-center mb-0" style="color:#888;font-size:.85rem;">© 2025 Día Internacional del Trabajador — Bolivia. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function updateCharCount(){
+  const len = document.getElementById('mensaje').value.length;
+  document.getElementById('charCount').textContent = len+' / 500 caracteres';
+}
+function enviarMensaje(){
+  const nombre = document.getElementById('nombre').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const asunto = document.getElementById('asunto').value;
+  const mensaje = document.getElementById('mensaje').value.trim();
+  const terminos = document.getElementById('terminos').checked;
+  if(!nombre||!email||!asunto||!mensaje){
+    alert('Por favor completa todos los campos requeridos (*)');return;
+  }
+  if(!terminos){alert('Debes aceptar la política de privacidad.');return;}
+  document.getElementById('contactForm').innerHTML = `
+    <div class="text-center py-4">
+      <div style="font-size:5rem;margin-bottom:20px;">✅</div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--morado);">¡Mensaje Enviado!</h3>
+      <p class="text-muted">Gracias <strong>${nombre}</strong>, hemos recibido tu mensaje.<br>Te responderemos a <strong>${email}</strong> a la brevedad.</p>
+      <button class="btn" style="background:var(--morado);color:#fff;border-radius:12px;padding:10px 28px;" onclick="location.reload()">
+        <i class="bi bi-arrow-left me-2"></i>Enviar otro mensaje
+      </button>
+    </div>
+  `;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
